@@ -1,0 +1,27 @@
+{
+  "name": "@hexlet/code",
+  "version": "1.0.0",
+  "license": "ISC",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": "./dist/index.js",
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc",
+    "prepare": "npm run build",
+    "lint": "oxlint && oxfmt --check",
+    "test-coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^4.1.5",
+    "oxfmt": "^0.45.0",
+    "oxlint": "^1.60.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.5"
+  }
+}

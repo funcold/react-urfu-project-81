@@ -1,30 +1,39 @@
-# Генератор форм на Typescript
+# Генератор форм на TypeScript
 
 [![hexlet-check](https://github.com/funcold/react-urfu-project-81/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/funcold/react-urfu-project-81/actions)
+[![CI](https://github.com/funcold/react-urfu-project-81/actions/workflows/ci.yml/badge.svg)](https://github.com/funcold/react-urfu-project-81/actions/workflows/ci.yml)
 
-Библиотека, с помощью которой удобно создавать формы в шаблонах сайтов. Она заметно сокращает код описания формы за счет автоматической обработки ошибок и различных контролов.
+Библиотека `@hexlet/code` создаёт HTML-форму из полей объекта.
 
-Учебный проект Хекслета: https://ru.hexlet.io/
-Как это должно работать: https://files.hexlet.app/a/100lcl
-
-## Стек
-
-- JavaScript
-
-## Установка
-
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+## Установка и сборка
 
 ```bash
 git clone https://github.com/funcold/react-urfu-project-81.git
 cd react-urfu-project-81
+make install
 ```
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```ts
+import HexletCode from "@hexlet/code";
 
----
+const template = { name: "rob", job: "hexlet", gender: "m" };
+const form = HexletCode.formFor(template, { url: "/users" }, (f) => {
+  f.input("name");
+  f.input("job", { as: "textarea" });
+  f.submit("Wow");
+});
+
+console.log(form);
+```
+
+## Проверки
+
+```bash
+make lint
+make test-coverage
+```
 
 <details>
 <summary>Автоматические тесты Хекслета</summary>
