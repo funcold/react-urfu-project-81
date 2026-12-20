@@ -34,6 +34,6 @@ export default class HexletCode {
         fields = [...fields, { type: "submit", value }];
       },
     });
-    return render({ action: url, method }, fields);
+    return render({ method, action: url }, fields);
   }
 }

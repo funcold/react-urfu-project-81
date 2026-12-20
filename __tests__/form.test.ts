@@ -9,7 +9,7 @@ function fixture(name: string) {
 }
 
 test("empty form", () => {
-  expect(HexletCode.formFor(template, {}, () => {})).toBe('<form action="#" method="post"></form>');
+  expect(HexletCode.formFor(template, {}, () => {})).toBe('<form method="post" action="#"></form>');
 });
 
 test("default fields and submit", () => {
@@ -41,7 +41,7 @@ test("label options stay on the label", () => {
     f.input("job", { label: "Profession", labelHtml: { class: "label-lg" } });
   });
   expect(form).toBe(
-    '<form action="/users" method="post"><label for="job" class="label-lg">Profession</label>' +
+    '<form method="post" action="/users"><label for="job" class="label-lg">Profession</label>' +
       '<input name="job" type="text" value="hexlet"></form>',
   );
 });
